@@ -1,0 +1,158 @@
+:root {
+  color-scheme: dark;
+  font-family: Mulish, system-ui, sans-serif;
+  --ink: #111;
+  --paper: #f5f5f5;
+  --muted: #b8b8b8;
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.profile {
+  width: min(100% - 2rem, 34rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vh, 4.5rem) 2.5rem;
+}
+
+.profile-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: clamp(6.5rem, 27vw, 8rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-header h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.5rem, 9vw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+  text-shadow: 0 0 0.65rem rgb(255 255 255 / 24%);
+}
+
+.links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 1.125rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid #646464;
+  border-radius: 0.875rem;
+  background-color: #191919;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  background-color: #2a2a2a;
+  color: var(--paper);
+}
+
+.social-icon svg {
+  width: 1.3125rem;
+  height: 1.3125rem;
+  fill: currentColor;
+}
+
+.social-text {
+  overflow-wrap: anywhere;
+}
+
+.social-arrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted);
+}
+
+.social-link-primary {
+  min-height: 5.25rem;
+  margin-bottom: 0.25rem;
+  border-color: var(--paper);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 1.3125rem;
+}
+
+.social-link-primary .social-icon {
+  background-color: var(--ink);
+}
+
+.social-link-primary .social-arrow {
+  color: inherit;
+}
+
+.social-caption {
+  display: block;
+  color: #494949;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .social-link:hover {
+    border-color: #a0a0a0;
+    background-color: #252525;
+  }
+
+  .social-link-primary:hover {
+    border-color: #ddd;
+    background-color: #ddd;
+  }
+}
+
+.social-link:active {
+  border-color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link {
+    transition: none;
+  }
+}
